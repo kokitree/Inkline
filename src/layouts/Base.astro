@@ -3,6 +3,9 @@ import "@fontsource/newsreader/400.css";
 import "@fontsource/newsreader/400-italic.css";
 import "@fontsource/newsreader/600.css";
 import "@fontsource/newsreader/700.css";
+import font400 from "@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url";
+import font600 from "@fontsource/newsreader/files/newsreader-latin-600-normal.woff2?url";
+import font700 from "@fontsource/newsreader/files/newsreader-latin-700-normal.woff2?url";
 import "../styles/global.css";
 import { SITE } from "../config";
 import Header from "../components/Header.astro";
@@ -43,6 +46,11 @@ const ogUrl = ogPath ? new URL(ogPath, Astro.site).href : undefined;
     {ogUrl && <meta property="og:image:width" content="1200" />}
     {ogUrl && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content={ogUrl ? "summary_large_image" : "summary"} />
+{[font400, font600, font700].map((href) => (
+  <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+))}
+
+Keep crossorigin on the tag. Without it the browser downloads each font twice, because font requests are always CORS requests.
     <slot name="head" />
 
     <!-- Runs before first paint so theme and reading preferences never flash. -->
